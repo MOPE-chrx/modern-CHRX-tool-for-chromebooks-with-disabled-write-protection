@@ -1,0 +1,2 @@
+# modern-CHRX-tool-for-chromebooks-with-disabled-write-protection
+A modern, lightweight, and bulletproof CHRX alternative. CHRX was abandoned years ago, breaking support for many new Chromebooks. This script builds on it to add more Linux distros. While traditional CHRX only supports Debian and Ubuntu-based distros, this adds Arch support and works with newer Chromebooks and those with legacy firmware.
