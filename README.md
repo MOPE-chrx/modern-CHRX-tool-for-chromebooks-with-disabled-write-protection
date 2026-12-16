@@ -92,6 +92,23 @@ boot
 
 It may be possible to configure GRUB later to boot Arch automatically without entering `arch` or typing the manual commands each time. This is an optional advanced configuration, not part of the installer. It carries risks: a wrong default entry, partition reference, or kernel/initrd path can leave the machine unable to boot the intended system or make the recovery menu harder to reach. Keep a working recovery path and test manual boot first before changing automatic boot settings.
 
+## Linux Mint booting: use the manual GRUB command
+
+The Linux Mint installer follows the same general Chromebook installation approach as the Arch installer: install onto the existing Linux partition and use the Chromebook's legacy/alternative boot path to reach GRUB. The Mint installer is a separately tested workflow; it does **not** use the Arch-specific `arch` command or the Arch kernel/initramfs paths.
+
+For the most direct and predictable first boot, do not type `arch`. At the GRUB screen, press `c` to open the GRUB command prompt and enter the Mint boot commands:
+
+```grub
+set root=(hd0,gpt7)
+linux /boot/vmlinuz root=/dev/mmcblk1p7 rw
+initrd /boot/initrd.img
+boot
+```
+
+These commands match the installer's default layout and its `/boot/vmlinuz` and `/boot/initrd.img` links. If your Linux Mint partition is not GRUB's `(hd0,gpt7)` or is not `/dev/mmcblk1p7`, adjust the partition references. If GRUB reports that a file is missing, use `ls` to inspect the available disks and partitions, select the partition that contains the Mint `/boot` directory, and use the exact kernel and initrd filenames shown there.
+
+The installer also generates a GRUB menu entry named **Linux Mint (chrx)**. You can try that entry, but keep the manual commands available for the first boot and recovery. There is no Arch `arch` shortcut or Arch-specific symlink setup for Mint. This is a tested procedure, not a guarantee that every Chromebook firmware or partition layout will boot identically.
+
 ## Risks and compatibility
 
 There are a few important things to know before running it:
