@@ -2,11 +2,14 @@
 
 A Chromebook Linux installation project inspired by the original CHRX workflow.
 
-## The installer
+## Installers
 
-The repository has **one supported installation method**: `install.sh`.
+The repository contains two separate Chromebook installation scripts:
 
-It installs an Arch Linux x86_64 system on an existing, dedicated Linux partition, with Cinnamon, LightDM, NetworkManager, and audio support. It creates a `chrx` user and asks you to choose its password.
+- `install.sh` — installs Arch Linux x86_64.
+- `install-linuxmint.sh` — installs Linux Mint from a local Linux Mint ISO.
+
+They are independent installers. Choose the script for the distribution you want; do not run both against the same target partition. The Arch installer creates a `chrx` user and asks you to choose its password. The Linux Mint script currently creates the `chrx` user and root account with the default password `chrx`; change both passwords immediately after first boot.
 
 The script uses these default device paths from one Chromebook setup:
 - Target Linux partition: `/dev/mmcblk1p7`
@@ -27,6 +30,10 @@ git clone https://github.com/MOPE-chrx/modern-CHRX-tool-for-chromebooks-with-dis
 cd modern-CHRX-tool-for-chromebooks-with-disabled-write-protection
 less install.sh
 sudo bash install.sh
+
+# Or, to install Linux Mint from a downloaded ISO:
+less install-linuxmint.sh
+sudo bash install-linuxmint.sh
 ```
 
 To use different devices, set both variables after verifying them:
@@ -96,11 +103,13 @@ There are a few important things to know before running it:
 5. **Dual-boot is not guaranteed.** The script does not resize partitions, create a ChromeOS boot-menu entry, or configure every Chromebook firmware.
 6. **Write protection is not changed.** The installer does not disable or bypass hardware/firmware write protection.
 
-The installer asks you to choose the new account password rather than using a shared default password.
+The Arch installer asks you to choose the new account password. The Linux Mint script uses the temporary default credentials documented above; change them immediately after first boot.
 
 ## Scope
 
-This is currently an **Arch Linux installer**, not a universal installer for every Linux distribution or BSD. The target partition must already exist and be reserved for Linux. Compatibility varies by Chromebook model, firmware, and partition layout.
+This repository currently provides separate **Arch Linux** and **Linux Mint** installers. They are not universal installers for every Linux distribution or BSD. The target partition must already exist and be reserved for the selected installation. Compatibility varies by Chromebook model, firmware, ISO edition, and partition layout.
+
+The Linux Mint installer expects a local `linuxmint*.iso` larger than 2 GB and currently targets `/dev/mmcblk1p7`, with GRUB installed to `/dev/mmcblk1`. It formats the target partition. Verify those device paths carefully before running it: selecting the wrong partition can erase an existing operating system or personal data. It installs GRUB for legacy BIOS (`i386-pc`), so boot compatibility depends on the device firmware.
 
 Back up important data and verify the device names with:
 
