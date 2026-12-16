@@ -4,9 +4,9 @@ set -Eeuo pipefail
 # Experimental Arch Linux installer for an EXISTING, dedicated Linux partition.
 # Defaults match the author's Chromebook layout; override with environment
 # variables only after checking the device names with lsblk.
-TARGET_PARTITION="\${TARGET_PARTITION:-/dev/mmcblk1p7}"
-TARGET_DISK="\${TARGET_DISK:-/dev/mmcblk1}"
-MOUNTPOINT="\${MOUNTPOINT:-/mnt}"
+TARGET_PARTITION="${TARGET_PARTITION:-/dev/mmcblk1p7}"
+TARGET_DISK="${TARGET_DISK:-/dev/mmcblk1}"
+MOUNTPOINT="${MOUNTPOINT:-/mnt}"
 ARCHIVE=""
 CHRX_PASSWORD=""
 
@@ -15,15 +15,20 @@ die() {
     exit 1
 }
 
+ROOT_MOUNTED=0
+
 cleanup() {
     set +e
-    for dir in run sys proc dev; do
-        if mountpoint -q "$MOUNTPOINT/$dir"; then
-            umount -R "$MOUNTPOINT/$dir"
+    if [[ "$ROOT_MOUNTED" -eq 1 ]]; then
+        for dir in run sys proc dev; do
+            if mountpoint -q "$MOUNTPOINT/$dir"; then
+                umount -R "$MOUNTPOINT/$dir"
+            fi
+        done
+        if mountpoint -q "$MOUNTPOINT"; then
+            umount "$MOUNTPOINT"
         fi
-    done
-    if mountpoint -q "$MOUNTPOINT"; then
-        umount "$MOUNTPOINT"
+        ROOT_MOUNTED=0
     fi
     if [[ -n "$ARCHIVE" ]]; then
         rm -f -- "$ARCHIVE"
@@ -86,6 +91,7 @@ tar -tzf "$ARCHIVE" >/dev/null || die "The downloaded Arch bootstrap archive fai
 printf '\n=== STEP 2: FORMAT THE CONFIRMED PARTITION ===\n'
 mkfs.ext4 -F "$TARGET_PARTITION"
 mount "$TARGET_PARTITION" "$MOUNTPOINT"
+ROOT_MOUNTED=1
 
 printf '\n=== STEP 3: EXTRACT ROOTFS ===\n'
 tar -xpf "$ARCHIVE" -C "$MOUNTPOINT" --strip-components=1
