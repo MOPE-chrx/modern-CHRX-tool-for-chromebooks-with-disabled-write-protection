@@ -14,7 +14,7 @@ The script uses these default device paths from one Chromebook setup:
 
 Those names are **not universal**. Check your own device layout before running the installer.
 
-**Developer Mode is required** for the Chromebook installation/legacy-boot workflow described here. Enable it before starting, and make sure you understand that enabling Developer Mode on a Chromebook can trigger a local-data reset. The exact boot path still depends on the Chromebook model and its firmware.
+**Developer Mode is required** for this Chromebook workflow. Enabling it can powerwash the Chromebook and erase local data, so back up files first. The exact boot path still depends on the Chromebook model and its firmware.
 
 ## Installation
 
@@ -35,17 +35,28 @@ sudo env TARGET_PARTITION=/dev/your-linux-partition TARGET_DISK=/dev/your-disk b
 
 The installer checks that the partition belongs to the selected disk and asks you to type an erase confirmation before formatting.
 
+## Booting the installed system on the author's setup
+
+The following is the boot sequence reported for the author's Chromebook and firmware setup. It may differ on other Chromebook models:
+
+1. Shut the Chromebook down completely.
+2. Press the Power button. As the Chromebook starts, press `Ctrl + L` repeatedly. On standard ChromeOS Developer Mode setups, `Ctrl + L` is used at the Developer Mode warning screen to chain-load the available legacy/alternative bootloader; it only works when that boot option is supported and enabled.
+3. The author's setup then displays a rabbit/coreboot-style logo before continuing to its boot menu/GRUB.
+4. When GRUB appears, press `c` to open the GRUB command prompt.
+5. Type `arch` and press `Enter` to select the Arch boot path configured on the author's setup.
+
+**Important:** The rabbit-style logo and the `arch` command are setup-specific, not standard behavior on every Chromebook or a stock GRUB command. If your device shows a different screen or does not recognize `arch`, do not assume the installer failed; your firmware and GRUB configuration may use a different boot path. ChromiumOS documents `Ctrl + L` as a way to chain-load an alternative bootloader on supported devices ([official keyboard shortcut documentation](https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12371.11.B/debug_buttons.md)); MrChromebox also notes that this depends on compatible/enabled legacy or alternative firmware ([boot-mode documentation](https://docs.mrchromebox.tech/docs/boot-modes/legacy.html)).
+
 ## Risks and compatibility
 
 There are a few important things to know before running it:
 
-- **Developer Mode is required.** Set up Developer Mode before attempting this Chromebook workflow. Enabling it can powerwash the Chromebook and erase local data, so back up files first.
-
-1. **The selected partition is erased.** Anything stored on the target partition will be lost. Do not select your ChromeOS partition or a partition containing files you need.
-2. **GRUB is installed to the whole selected disk.** This can change the existing boot setup. Keep recovery media available.
-3. **Legacy boot is required.** This installer installs GRUB for legacy BIOS (`i386-pc`); it is not a UEFI installer. Whether it boots depends on the Chromebook model and its firmware configuration.
-4. **Dual-boot is not guaranteed.** The script does not resize partitions, create a ChromeOS boot-menu entry, or configure every Chromebook firmware.
-5. **Write protection is not changed.** The installer does not disable or bypass hardware/firmware write protection.
+1. **Developer Mode is required.** Enabling it can powerwash the Chromebook and erase local data, so back up files first.
+2. **The selected partition is erased.** Anything stored on the target partition will be lost. Do not select your ChromeOS partition or a partition containing files you need.
+3. **GRUB is installed to the whole selected disk.** This can change the existing boot setup. Keep recovery media available.
+4. **Legacy boot is required.** This installer installs GRUB for legacy BIOS (`i386-pc`); it is not a UEFI installer. Whether it boots depends on the Chromebook model and its firmware configuration.
+5. **Dual-boot is not guaranteed.** The script does not resize partitions, create a ChromeOS boot-menu entry, or configure every Chromebook firmware.
+6. **Write protection is not changed.** The installer does not disable or bypass hardware/firmware write protection.
 
 The installer asks you to choose the new account password rather than using a shared default password.
 
