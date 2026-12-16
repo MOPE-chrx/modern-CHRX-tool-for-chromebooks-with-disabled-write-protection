@@ -109,6 +109,17 @@ These commands match the installer's default layout and its `/boot/vmlinuz` and 
 
 The installer also generates a GRUB menu entry named **Linux Mint (chrx)**. You can try that entry, but keep the manual commands available for the first boot and recovery. There is no Arch `arch` shortcut or Arch-specific symlink setup for Mint. This is a tested procedure, not a guarantee that every Chromebook firmware or partition layout will boot identically.
 
+### If ChromeOS appears to hold the Mint partition during startup
+
+On some setups, the first Mint boot may appear to pause after the scrolling startup text stops, for example at a message like **“A start job is running…”** or while a filesystem scan is being reported. One possible cause is that ChromeOS has not fully released or the boot process is waiting on the target partition. This message alone does not prove that the Mint installation or your files are damaged.
+
+1. Give it several minutes first; some startup checks take time.
+2. If it remains completely stuck and you are sure the installer has finished (you are not in the middle of installing, formatting, or copying files), hold **Refresh** and press **Power** to force the Chromebook to restart.
+3. Retry the Mint boot commands above.
+
+A forced restart is a recovery step for a machine that is genuinely stuck, not a guaranteed harmless action. It normally should not affect existing data when the system is only stalled during early boot, but interrupting active disk writes can cause data loss or filesystem problems. Back up important files and do not use this shortcut while an installer or file operation is still running.
+
+
 ## Risks and compatibility
 
 There are a few important things to know before running it:
