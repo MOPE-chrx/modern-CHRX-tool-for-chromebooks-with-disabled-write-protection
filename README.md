@@ -14,6 +14,8 @@ The script uses these default device paths from one Chromebook setup:
 
 Those names are **not universal**. Check your own device layout before running the installer.
 
+**Developer Mode is required** for the Chromebook installation/legacy-boot workflow described here. Enable it before starting, and make sure you understand that enabling Developer Mode on a Chromebook can trigger a local-data reset. The exact boot path still depends on the Chromebook model and its firmware.
+
 ## Installation
 
 Clone the repository, inspect the script, and run it from a terminal as root:
@@ -36,6 +38,8 @@ The installer checks that the partition belongs to the selected disk and asks yo
 ## Risks and compatibility
 
 There are a few important things to know before running it:
+
+- **Developer Mode is required.** Set up Developer Mode before attempting this Chromebook workflow. Enabling it can powerwash the Chromebook and erase local data, so back up files first.
 
 1. **The selected partition is erased.** Anything stored on the target partition will be lost. Do not select your ChromeOS partition or a partition containing files you need.
 2. **GRUB is installed to the whole selected disk.** This can change the existing boot setup. Keep recovery media available.
