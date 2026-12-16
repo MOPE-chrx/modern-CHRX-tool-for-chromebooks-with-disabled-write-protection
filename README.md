@@ -18,7 +18,9 @@ Those names are **not universal**. Check your own device layout before running t
 
 ## Installation
 
-Clone the repository, inspect the script, and run it from a terminal as root:
+Run the installation steps from **VT2 while logged in as `chronos`**. On the author's setup, VT2 is the text console used for this installation workflow. The installer needs administrator privileges, so launch it with `sudo` from that `chronos` login.
+
+Clone the repository, inspect the script, then run it from VT2:
 
 ```bash
 git clone https://github.com/MOPE-chrx/modern-CHRX-tool-for-chromebooks-with-disabled-write-protection.git
