@@ -47,6 +47,24 @@ The following is the boot sequence reported for the author's Chromebook and firm
 
 **Important:** The rabbit-style logo and the `arch` command are setup-specific, not standard behavior on every Chromebook or a stock GRUB command. If your device shows a different screen or does not recognize `arch`, do not assume the installer failed; your firmware and GRUB configuration may use a different boot path. ChromiumOS documents `Ctrl + L` as a way to chain-load an alternative bootloader on supported devices ([official keyboard shortcut documentation](https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12371.11.B/debug_buttons.md)); MrChromebox also notes that this depends on compatible/enabled legacy or alternative firmware ([boot-mode documentation](https://docs.mrchromebox.tech/docs/boot-modes/legacy.html)).
 
+### If `arch` does not work: boot manually from GRUB
+
+If the custom `arch` command is not available or does not boot the system, you can inspect the boot partition and enter the boot commands manually:
+
+```grub
+set root=(hd0,gpt7)
+ls /boot/
+linux /boot/vmlinuz root=/dev/mmcblk1p7 rw
+initrd /boot/initrd.img
+boot
+```
+
+**Check the output of `ls /boot/` and adjust the `linux` and `initrd` paths to match the exact filenames shown on your system.** The names `/boot/vmlinuz` and `/boot/initrd.img` above are examples, not guaranteed filenames. Likewise, `(hd0,gpt7)` and `/dev/mmcblk1p7` match the author's partition layout only; your GRUB disk/partition and Linux root device may be different. The `set root` line selects the partition GRUB reads the kernel files from; the `root=` parameter tells the Linux kernel which partition contains the installed root filesystem.
+
+### Optional automatic boot
+
+It may be possible to configure GRUB later to boot Arch automatically without entering `arch` or typing the manual commands each time. This is an optional advanced configuration, not part of the installer. It carries risks: a wrong default entry, partition reference, or kernel/initrd path can leave the machine unable to boot the intended system or make the recovery menu harder to reach. Keep a working recovery path and test manual boot first before changing automatic boot settings.
+
 ## Risks and compatibility
 
 There are a few important things to know before running it:
