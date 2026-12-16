@@ -56,3 +56,10 @@ sudo env TARGET_PARTITION=/dev/your-linux-partition TARGET_DISK=/dev/your-disk b
 ```
 
 The installer will stop for confirmation before formatting. Never run it against a partition containing data you need.
+
+
+## Original Arch bootstrap script (legacy reference)
+
+The repository also keeps the original script at [`examples/arch-bootstrap-original.sh`](./examples/arch-bootstrap-original.sh) for historical/reference purposes.
+
+**Do not run this legacy version as-is.** It immediately formats `/dev/mmcblk1p7` without checking that the device is correct, assumes `/dev/mmcblk1` is the intended disk, installs legacy BIOS GRUB, and creates the account with the publicly known password `chrx`. These choices can erase the wrong partition, disrupt an existing boot setup, or leave the installed system exposed. Use the guarded `install.sh` as the starting point instead, and inspect all device paths before any installation.
