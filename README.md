@@ -37,6 +37,24 @@ sudo env TARGET_PARTITION=/dev/your-linux-partition TARGET_DISK=/dev/your-disk b
 
 The installer checks that the partition belongs to the selected disk and asks you to type an erase confirmation before formatting.
 
+## Post-install setup: create the GRUB `arch` command from ChromeOS
+
+**Do this once after the Arch installer has finished.** If the installer runs `sudo reboot`, boot back into ChromeOS one final time before continuing. If it does not reboot automatically, return to ChromeOS yourself.
+
+1. Switch to **VT2**.
+2. Log in as `chronos`.
+3. Run this command in the ChromeOS VT2 shell:
+
+```bash
+UUID=$(blkid -s UUID -o value /dev/mmcblk1p7) && echo "function arch { set root='hd0,gpt7'; linux /boot/vmlinuz-linux root=UUID=$UUID rw; initrd /boot/initramfs-linux.img; boot }" | sudo tee /boot/grub/custom.cfg
+```
+
+This gets the UUID of the installed Arch root partition and writes a GRUB function named `arch` to `/boot/grub/custom.cfg`. It is **not creating symlinks**. The function tells GRUB where to find the kernel and initramfs, then tells Linux which UUID contains the root filesystem.
+
+The command above assumes the author's default layout: Arch root is `/dev/mmcblk1p7` and GRUB sees the relevant boot files on `(hd0,gpt7)`. If you installed to a different partition or your GRUB partition numbering differs, change those values to match your actual layout. The command also assumes the installed Arch system has these exact files: `/boot/vmlinuz-linux` and `/boot/initramfs-linux.img`. Confirm those files exist in the installed system before relying on the entry.
+
+If `blkid` returns no UUID, stop and check the partition name with `lsblk -f`; do not write an empty UUID into the GRUB configuration.
+
 ## Booting the installed system on the author's setup
 
 The following is the boot sequence reported for the author's Chromebook and firmware setup. It may differ on other Chromebook models:
