@@ -111,14 +111,13 @@ The installer also generates a GRUB menu entry named **Linux Mint (chrx)**. You 
 
 ### If ChromeOS appears to hold the Mint partition during startup
 
-On some setups, the first Mint boot may appear to pause after the scrolling startup text stops, for example at a message like **“A start job is running…”** or while a filesystem scan is being reported. One possible cause is that ChromeOS has not fully released or the boot process is waiting on the target partition. This message alone does not prove that the Mint installation or your files are damaged.
+On the author's Chromebook, the first Mint boot can sometimes appear to pause after the scrolling startup text stops, for example at **“A start job is running…”** or while a filesystem scan is reported. The author has experienced this behavior repeatedly since installing both Linux Mint and Arch Linux. It occurs less frequently with Arch. In those repeated cases, the recovery restart described below has not affected the author's data.
 
 1. Give it several minutes first; some startup checks take time.
-2. If it remains completely stuck and you are sure the installer has finished (you are not in the middle of installing, formatting, or copying files), hold **Refresh** and press **Power** to force the Chromebook to restart.
+2. If it remains completely stuck, and you are sure no installer, formatting, copying, or other disk-writing operation is still running, hold **Refresh** and press **Power** to force the Chromebook to restart.
 3. Retry the Mint boot commands above.
 
-A forced restart is a recovery step for a machine that is genuinely stuck, not a guaranteed harmless action. It normally should not affect existing data when the system is only stalled during early boot, but interrupting active disk writes can cause data loss or filesystem problems. Back up important files and do not use this shortcut while an installer or file operation is still running.
-
+**Author's experience:** This has been harmless to the author's data when it occurs as the described startup stall, and the same recovery has been used repeatedly. This is a report from the author's tested Chromebook setup; it should not be treated as a guarantee for every device or for a restart during active disk writes.
 
 ## Risks and compatibility
 
