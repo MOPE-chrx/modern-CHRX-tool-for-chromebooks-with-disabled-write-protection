@@ -9,6 +9,8 @@ The repository contains two separate Chromebook installation scripts:
 - `install.sh` — installs Arch Linux x86_64.
 - `install-linuxmint.sh` — installs Linux Mint from a local Linux Mint ISO.
 
+> **IMPORTANT — LINUX MINT ISO REQUIRED:** Before running `install-linuxmint.sh`, download a Linux Mint ISO from the [official Linux Mint website](https://linuxmint.com/download.php) and save the `.iso` file in your Chromebook's **Downloads** folder. The installer looks for the downloaded ISO there.
+
 They are independent installers. Choose the script for the distribution you want; do not run both against the same target partition. The Arch installer creates a `chrx` user and asks you to choose its password. The Linux Mint script currently creates the `chrx` user and root account with the default password `chrx`; change both passwords immediately after first boot.
 
 The script uses these default device paths from one Chromebook setup:
@@ -20,6 +22,8 @@ Those names are **not universal**. Check your own device layout before running t
 **Developer Mode is required** for this Chromebook workflow. Enabling it can powerwash the Chromebook and erase local data, so back up files first. The exact boot path still depends on the Chromebook model and its firmware.
 
 ## Installation
+
+**FOR LINUX MINT: DOWNLOAD THE ISO FIRST.** Get the Linux Mint `.iso` from the [official Linux Mint download page](https://linuxmint.com/download.php) and save it in your Chromebook's **Downloads** folder before running `sudo bash install-linuxmint.sh`. The script needs that local ISO; it does not download Mint automatically.
 
 Run the installation steps from **VT2 while logged in as `chronos`**. On the author's setup, VT2 is the text console used for this installation workflow. The installer needs administrator privileges, so launch it with `sudo` from that `chronos` login.
 
