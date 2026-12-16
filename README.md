@@ -59,7 +59,7 @@ initrd /boot/initrd.img
 boot
 ```
 
-**Check the output of `ls /boot/` and adjust the `linux` and `initrd` paths to match the exact filenames shown on your system.** The names `/boot/vmlinuz` and `/boot/initrd.img` above are examples, not guaranteed filenames. Likewise, `(hd0,gpt7)` and `/dev/mmcblk1p7` match the author's partition layout only; your GRUB disk/partition and Linux root device may be different. The `set root` line selects the partition GRUB reads the kernel files from; the `root=` parameter tells the Linux kernel which partition contains the installed root filesystem.
+**The `set root` line is especially important because it tells GRUB which partition to look in for the kernel and initrd files.** On the author's layout, start with `set root=(hd0,gpt7)` and run `ls /boot/`. If that listing does not show the kernel (`vmlinuz`) and initrd files, try `set root=(hd0,gpt6)` and run `ls /boot/` again. Use the partition that actually shows the required files; do not assume `gpt6` is correct on every device. After finding them, adjust the `linux` and `initrd` paths to the exact filenames shown. The names `/boot/vmlinuz` and `/boot/initrd.img` above are examples, not guaranteed filenames. Likewise, `(hd0,gpt7)`, `(hd0,gpt6)`, and `/dev/mmcblk1p7` refer to the author's example layout only; your GRUB partition and Linux root device may be different. The `set root` line selects where GRUB reads the kernel files; the `root=` parameter tells the Linux kernel which partition contains the installed root filesystem.
 
 ### Optional automatic boot
 
